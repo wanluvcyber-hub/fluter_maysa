@@ -1,30 +1,52 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
 import 'package:flutter/material.dart';
-import 'package:flutter_test/flutter_test.dart';
-
-import 'package:flutter_application_1/main.dart';
-
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  runApp(const MyApp());
+}
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+class MyHomePage extends StatelessWidget {
+  const MyHomePage({super.key});
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+        appBar: AppBar(
+          title: const Text('Chapter 3 Lab'),
+          backgroundColor: Colors.teal,
+        ),
+        body: Center(
+          child: Container(
+            width: 300.0,
+            height: 200.0,
+            padding: const EdgeInsets.all(16.0),
+             decoration: BoxDecoration( // ใช้ decoration สำหรับสี + สไตล์อื่นๆ
+    color: Colors.amber,
+    borderRadius: BorderRadius.circular(10.0), // ทางเลือก: มุมโค้งมน
+  ),
+  child:const Text(
+    "Hello kawaei Widgets!",
+    textAlign: TextAlign.center,
+    style: TextStyle(
+      fontSize: 20.0,
+      fontWeight: FontWeight.bold,
+      color: Colors.black87,
+    ),
+  ),
+          )
+        ),
+    );
+  }
+}
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
-  });
+class MyApp extends StatelessWidget{
+
+  // constructor
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return const MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: MyHomePage(),
+    );
+  }
 }
